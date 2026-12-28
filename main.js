@@ -32,6 +32,8 @@ const look=(r,now)=>{
   const x=ptr[0]-r.left-r.width/2,y=ptr[1]-r.top-r.height/2,d=Math.hypot(x,y)||1,k=Math.min(1,d/200);
   return[x/d*k,y/d*k];
 };
+// сколько нужно вырасти глазу, чтобы круг закрыл самый дальний угол экрана
+const reach=r=>1.15*Math.hypot(Math.max(r.right,innerWidth-r.left),Math.max(r.bottom,innerHeight-r.top))*word.viewBox.baseVal.width/r.width;
 const visible=r=>r.bottom>0&&r.top<innerHeight;
 (function loop(now){
   requestAnimationFrame(loop);
@@ -39,6 +41,6 @@ const visible=r=>r.bottom>0&&r.top<innerHeight;
   const q=mark.svg.getBoundingClientRect();
   if(visible(q))MOQ.draw(mark.svg,Math.max(0,(now-mark.start)/1000),look(q,now),blink);
   const r=word.getBoundingClientRect(),t=intro===null?99:Math.max(0,(now-intro)/1000);
-  if(visible(r)||t<MOQ.INTRO+.1)MOQ.drawWord(word,MOQ.current,t,look(r,now),blink,flash);
+  if(visible(r)||t<MOQ.INTRO+.1)MOQ.drawWord(word,MOQ.current,t,look(r,now),blink,flash,reach(r));
 })(now0);
 })();

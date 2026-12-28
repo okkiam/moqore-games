@@ -39,7 +39,7 @@ const wordEye=k=>{const p=get(k),[x,y,r]=eyeAt(p,50/p.R,50);return [qx+x,y,r]};
 const word=(k,{fg=C.fg,bg,tight}={})=>{const p=get(k),[x,y,r]=wordEye(k),b=tight?[0,-2,746,180]:box;
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b.join(' ')}" fill="${fg}" color="${fg}" role="img" aria-label="moqore games">${bg?`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" fill="${bg}"/>`:''}${letters.replace('@@Q@@',`<path transform="translate(50 50) rotate(45) scale(${n(50/p.R*1000)/1000})" d="${path(p)}"/>`)}<g class="ball" transform="translate(${x} ${y})"><circle r="${r}"/></g></svg>`};
 const INTRO=3.75,HIT=[.42,.78,1.28],born=[.16,.5,.86,1.3,1.4,1.5];
-const drawWord=(svg,k,t,look=[0,0],blink=0,fill)=>{
+const drawWord=(svg,k,t,look=[0,0],blink=0,fill,reach=box[2]*1.5)=>{
  const o=svg._o||(svg._o={l:[...svg.querySelectorAll('.l')],s:[...svg.querySelectorAll('.s')],b:svg.querySelector('.ball'),w:[0,0]}),[ex,ey,r]=wordEye(k),p=t<INTRO,[M1,O1,Q1]=HIT,A=[55,-r],B=[198,-r],E=[ex,ey];
  let x=ex,y=ey,sx=1,sy=1-blink*.88;
  o.l.forEach((e,i)=>{let dy=0,op=1;if(p){const v=out((t-born[i])/.26),h=t-HIT[i];dy=(1-v)*55;op=cl(v*2.2);if(i<3&&h>0&&h<.3)dy+=Math.sin(h/.3*Math.PI)*4.5}e.setAttribute('transform',`translate(0 ${n(dy)})`);e.setAttribute('opacity',n(op))});
@@ -51,7 +51,7 @@ const drawWord=(svg,k,t,look=[0,0],blink=0,fill)=>{
  }else{
   if(p)look=t<1.55?[0,0]:t<1.88?[-1,0]:t<2.2?[1,0]:[0,0];
   o.w=o.w.map((v,i)=>v+(look[i]-v)*(p?.3:.16));x+=o.w[0]*10;y+=o.w[1]*10;
-  if(p){sy=t>2.38&&t<2.55?.12:1;if(t>2.75){sx=sy=1+cl((t-2.75)/.45)**3*box[2]*1.5/r;if(t>3.2){sx=sy=1;if(fill)fill.style.opacity=1-cl((t-3.32)/.43)}}}
+  if(p){sy=t>2.38&&t<2.55?.12:1;if(t>2.75){sx=sy=1+cl((t-2.75)/.45)**3*reach/r;if(t>3.2){sx=sy=1;if(fill)fill.style.opacity=1-cl((t-3.32)/.43)}}}
  }
  o.b.setAttribute('transform',`translate(${n(x)} ${n(y)}) scale(${n(sx)} ${n(sy)})`)};
 globalThis.MOQ={phases,current,C,mark,live,draw,LEN,word,wordEye,drawWord,INTRO,box};
